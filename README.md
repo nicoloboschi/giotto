@@ -75,7 +75,7 @@ giotto export retain.json retain.svg --theme dark --static
 giotto spec retain.svg                      # the diagram the SVG carries (narration included)
 ```
 
-`out.png` and `out.mp4` work too, and `--style style.json` draws in a style of yours. From code, `giotto/figure` has `figureSvg` and `readFigure`; `giotto/render`, `giotto/scenes` and `giotto/styles` are the drawing code itself.
+`out.png` and `out.mp4` work too, and `--style style.json` draws in a style of yours (`styles/flat.json` is a flat, editorial one). When the style loads web fonts (`fontUrl`, e.g. Google Fonts), an SVG export carries them inside, cut down to the characters it uses, so the picture keeps its fonts in an `<img>`. From code, `giotto/figure` has `figureSvg` and `readFigure`; `giotto/render`, `giotto/scenes` and `giotto/styles` are the drawing code itself.
 
 ## Develop
 
