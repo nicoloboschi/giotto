@@ -222,6 +222,8 @@ test('chart blocks: bars show their values, a histogram counts every sample, and
   const { Resvg } = await import('@resvg/resvg-js');
   assert.equal(fmt(12400, 'req/s'), '12.4k req/s');
   assert.equal(fmt(0.25, '%'), '0.25%');
+  assert.equal(fmt(0.333), '0.333'); // three significant digits below 1
+  assert.equal(fmt(0.051, '$'), '$0.051'); // currency in front
   assert.deepEqual(ticks(0, 180), [0, 50, 100, 150, 200]);
   const g = { elements: [
     { id: 'a', type: 'rectangle', content: [{ type: 'chart', kind: 'bar', labels: ['v1', 'v2'], values: [95, 10], unit: 's' }] },

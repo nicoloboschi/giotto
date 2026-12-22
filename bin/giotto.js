@@ -103,7 +103,12 @@ if (positionals[0] === 'export' || positionals[0] === 'spec') {
       const [{ Resvg }, { emojify }] = await Promise.all([import('@resvg/resvg-js'), import('../lib/emoji.js')]);
       const font = { loadSystemFonts: true };
       await writeOut(to, new Resvg(emojify(toSvg(doc, style, { dark: opts.theme === 'dark' }), Resvg, font, 'Arial'), { fitTo: { mode: 'zoom', value: 2 }, font }).render().asPng());
-    } else await writeOut(to, figureSvg(doc, style, { theme: opts.theme, animated: !opts.static }));
+    } else {
+      // A style's web fonts go inside the file, so the picture keeps them wherever it is shown.
+      const { embedFonts } = await import('../lib/fonts.js');
+      const svg = figureSvg(doc, style, { theme: opts.theme, animated: !opts.static });
+      await writeOut(to, await embedFonts(svg).catch((e) => (console.error(`warning: fonts not embedded (${e.message})`), svg)));
+    }
   } catch (e) {
     console.error(`giotto ${positionals[0]}: ${e.message}`);
     process.exit(1);
